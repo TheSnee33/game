@@ -200,6 +200,10 @@ let difficultyMult = 1.0;
 
 // Unlocked skins
 let unlockedSkins = JSON.parse(localStorage.getItem('unlockedSkins') || '{}');
+// Auto-unlock the dev avatars (Lindsey & Bob) every time the game starts
+unlockedSkins['lindsey'] = true;
+unlockedSkins['bob'] = true;
+localStorage.setItem('unlockedSkins', JSON.stringify(unlockedSkins));
 
 // Build UI
 function initMenu() {
