@@ -297,3 +297,50 @@ canvas {
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #111; }
 ::-webkit-scrollbar-thumb { background: var(--secondary-color); border-radius: 4px; }
+
+/* Home button and quit confirmation */
+#homeBtn {
+    pointer-events: auto;
+    margin-top: 10px;
+    background: #222;
+    color: #fff;
+    border: 2px solid var(--secondary-color);
+    padding: 8px 12px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#homeBtn:hover {
+    background: var(--secondary-color);
+    color: #000;
+}
+
+.quit-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.quit-buttons button {
+    border: none;
+    padding: 15px 30px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1rem;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.2s ease;
+}
+
+#quitYes {
+    background: var(--primary-color);
+}
+
+#quitNo {
+    background: #333;
+}
+
+.quit-buttons button:hover {
+    transform: scale(1.05);
+}

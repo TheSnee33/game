@@ -29,6 +29,7 @@ const skinsGrid = document.getElementById('skinsGrid');
 // Game State
 let isPlaying = false;
 let isShopOpen = false;
+let isQuitOpen = false;
 let lastTime = 0;
 let timeScale = 0.1; 
 let survivalTime = 0; 
@@ -46,7 +47,7 @@ window.addEventListener('keydown', (e) => {
     keys[e.key] = true; 
     
     // Shop manual open/close
-    if (e.key === 'Enter' && isPlaying) {
+    if (e.key === 'Enter' && isPlaying && !isQuitOpen) {
         if (!isShopOpen) {
             openShop();
         } else {
@@ -598,7 +599,7 @@ function updateHUD() {
 
 function gameLoop(currentTime) {
     if (!isPlaying) return;
-    if (isShopOpen) return;
+    if (isShopOpen || isQuitOpen) return;
 
     const dt = (currentTime - lastTime) / 1000; 
     lastTime = currentTime;
@@ -1343,5 +1344,34 @@ function draw() {
         ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
 }
+
+// --- Home / Quit confirmation ---
+const homeBtn = document.getElementById('homeBtn');
+const quitDialog = document.getElementById('quitDialog');
+const quitYes = document.getElementById('quitYes');
+const quitNo = document.getElementById('quitNo');
+
+homeBtn.addEventListener('click', () => {
+    if (!isPlaying) return;
+    isQuitOpen = true;
+    quitDialog.classList.remove('hidden');
+});
+
+quitNo.addEventListener('click', () => {
+    isQuitOpen = false;
+    quitDialog.classList.add('hidden');
+    if (isPlaying) {
+        lastTime = performance.now();
+        requestAnimationFrame(gameLoop);
+    }
+});
+
+quitYes.addEventListener('click', () => {
+    isQuitOpen = false;
+    quitDialog.classList.add('hidden');
+    isShopOpen = false;
+    shopMenu.classList.add('hidden');
+    endGame(); // back to the home screen with the avatar grid
+});
 
 initMenu();
